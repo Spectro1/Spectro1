@@ -15,6 +15,7 @@ struct User: Identifiable, Codable {
     var createdAt: Date
     var settings: UserSettings
     
+    
     init(id: String? = nil, email: String, displayName: String, photoURL: String? = nil, settings: UserSettings = UserSettings()) {
         self.id = id
         self.email = email
@@ -38,34 +39,7 @@ enum UserRole: String, Codable, CaseIterable, Hashable {
     case viewer = "Viewer"
 }
 
-struct WorkspaceMember: Codable, Identifiable, Hashable {
-    var id: String { userId }
-    var userId: String
-    var email: String
-    var displayName: String
-    var photoURL: String?
-    var role: UserRole
-    var addedAt: Date
-    
-    static func == (lhs: WorkspaceMember, rhs: WorkspaceMember) -> Bool {
-        lhs.userId == rhs.userId
-    }
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(userId)
-    }
-}
 
-struct Workspace: Identifiable, Codable {
-    @DocumentID var id: String?
-    var title: String
-    var description: String
-    var createdAt: Date
-    var createdBy: String
-    var members: [WorkspaceMember]
-    var urls: [URLItem]
-    var todos: [TodoItem]
-}
 
 struct Project: Identifiable, Codable, Equatable {
     @DocumentID var id: String?
@@ -87,16 +61,7 @@ struct URLItem: Identifiable, Codable, Hashable {
     var addedAt: Date
 }
 
-struct TodoItem: Identifiable, Codable, Hashable {
-    var id: String = UUID().uuidString
-    var title: String
-    var isCompleted: Bool
-    var assignedTo: String?
-    var assignedToEmail: String?
-    var assignedToName: String?
-    var createdAt: Date
-    var dueDate: Date?
-}
+
 
 struct ShareRequest: Identifiable, Codable {
     @DocumentID var id: String?

@@ -1,4 +1,10 @@
-//import Foundation
+import SwiftUI
+import FirebaseCore
+import FirebaseAuth
+import FirebaseFirestore
+import Combine
+import GoogleSignIn
+import AuthenticationServices
 //
 //struct UserProfile: Identifiable, Codable {
 //    var id: String

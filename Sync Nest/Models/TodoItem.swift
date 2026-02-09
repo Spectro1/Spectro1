@@ -1,13 +1,18 @@
-//import Foundation
-//import FirebaseFirestore
+import SwiftUI
+import FirebaseCore
+import FirebaseAuth
+import FirebaseFirestore
+import Combine
+import GoogleSignIn
+import AuthenticationServices
 //
-//struct TodoItem: Identifiable, Codable {
-//    @DocumentID var id: String?
-//    var workspaceId: String
-//    var projectId: String?
-//    var title: String
-//    var dueDate: Date?
-//    var assignedToUserId: String?
-//    var isDone: Bool
-//    var createdAt: Date
-//}
+struct TodoItem: Identifiable, Codable, Hashable {
+    var id: String = UUID().uuidString
+    var title: String
+    var isCompleted: Bool
+    var assignedTo: String?
+    var assignedToEmail: String?
+    var assignedToName: String?
+    var createdAt: Date
+    var dueDate: Date?
+}

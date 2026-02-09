@@ -1,24 +1,23 @@
-////
-////  ContentView.swift
-////  Sync Nest
-////
-////  Created by _Codez on 6/02/26.
-////
+import SwiftUI
+import FirebaseCore
+import FirebaseAuth
+import FirebaseFirestore
+import Combine
+import GoogleSignIn
+import AuthenticationServices
 //
-//import SwiftUI
-//
-//struct ContentView: View {
-//    var body: some View {
-//        VStack {
-//            Image(systemName: "globe")
-//                .imageScale(.large)
-//                .foregroundStyle(.tint)
-//            Text("Hello, world!")
-//        }
-//        .padding()
-//    }
-//}
-//
-//#Preview {
-//    ContentView()
-//}
+// MARK: - Main Content View
+struct ContentView: View {
+    @StateObject private var firebase = FirebaseManager.shared
+    
+    var body: some View {
+        Group {
+            if firebase.currentUser != nil {
+                MainView()
+            } else {
+                AuthView()
+            }
+        }
+        .environmentObject(firebase)
+    }
+}
